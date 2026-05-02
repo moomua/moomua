@@ -1,0 +1,1154 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="MOOMUA">
+<meta name="theme-color" content="#16130f">
+<title>MOOMUA</title>
+
+<!-- PWA 아이콘 (SVG inline) -->
+<link rel="apple-touch-icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxODAgMTgwIj48cmVjdCB3aWR0aD0iMTgwIiBoZWlnaHQ9IjE4MCIgZmlsbD0iIzE2MTMwZiIvPjx0ZXh0IHg9IjUwJSIgeT0iNTAlIiBkb21pbmFudC1iYXNlbGluZT0ibWlkZGxlIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0iR2VvcmdpYSIgZm9udC1zaXplPSI0MCIgZmlsbD0iI2QwYTg2MCI+TVRNPC90ZXh0Pjwvc3ZnPg==">
+
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@300;400;600&family=DM+Mono:ital,wght@0,300;0,400;1,300&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --ink: #16130f;
+  --paper: #f4efe6;
+  --cream: #ebe4d8;
+  --gold: #b8935a;
+  --gold-light: #d4b483;
+  --muted: #8a7f72;
+  --border: #d4cec4;
+  --green: #4a6741;
+  --blue: #2d4a6e;
+  --rose: #8b4a52;
+  --purple: #6b5b7b;
+  --teal: #5a7a6a;
+  --sand: #7a6a4a;
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+* { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color: transparent; }
+
+html, body {
+  height: 100%;
+  overflow: hidden;
+  background: var(--ink);
+}
+
+body {
+  font-family: 'Noto Serif KR', 'Apple SD Gothic Neo', serif;
+  color: var(--ink);
+  display: flex;
+  flex-direction: column;
+}
+
+/* ── 상단 헤더 ── */
+.app-header {
+  background: var(--ink);
+  padding: 14px 20px 12px;
+  flex-shrink: 0;
+  padding-top: calc(14px + env(safe-area-inset-top, 0px));
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid #2a2620;
+}
+
+.header-logo {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 22px;
+  font-weight: 300;
+  color: var(--gold-light);
+  letter-spacing: 6px;
+  font-style: italic;
+}
+
+.header-sub {
+  font-family: 'DM Mono', monospace;
+  font-size: 9px;
+  color: var(--muted);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+/* ── 메인 스크롤 영역 ── */
+.app-content {
+  flex: 1;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  background: var(--paper);
+}
+
+/* ── 하단 탭바 ── */
+.tab-bar {
+  background: var(--ink);
+  display: flex;
+  border-top: 1px solid #2a2620;
+  padding-bottom: var(--safe-bottom);
+  flex-shrink: 0;
+}
+
+.tab-btn {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 4px;
+  border: none;
+  background: none;
+  cursor: pointer;
+  transition: all .2s;
+  gap: 4px;
+}
+
+.tab-btn.active .tab-icon { color: var(--gold-light); }
+.tab-btn.active .tab-label { color: var(--gold-light); }
+
+.tab-icon {
+  font-size: 20px;
+  line-height: 1;
+  color: #3a3530;
+  transition: all .2s;
+}
+
+.tab-label {
+  font-family: 'DM Mono', monospace;
+  font-size: 9px;
+  color: #3a3530;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  transition: all .2s;
+}
+
+/* ── 페이지 ── */
+.page { display: none; }
+.page.active { display: block; }
+
+/* ══════════ TEAM PAGE ══════════ */
+.team-hero {
+  background: var(--ink);
+  padding: 32px 20px 28px;
+  text-align: center;
+}
+
+.team-hero h1 {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 26px;
+  font-weight: 300;
+  color: var(--paper);
+  letter-spacing: 4px;
+  font-style: italic;
+  margin-bottom: 4px;
+}
+
+.team-hero p {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  color: var(--muted);
+  letter-spacing: 2px;
+}
+
+.orc-box {
+  margin: 20px auto 0;
+  max-width: 300px;
+  border: 1px solid var(--gold);
+  padding: 12px 18px;
+  position: relative;
+}
+
+.orc-box::before {
+  content: 'ORCHESTRATOR';
+  position: absolute;
+  top: -8px; left: 50%;
+  transform: translateX(-50%);
+  background: var(--ink);
+  padding: 0 10px;
+  font-family: 'DM Mono', monospace;
+  font-size: 8px;
+  color: var(--gold);
+  letter-spacing: 3px;
+}
+
+.orc-box p {
+  font-size: 12px;
+  color: var(--cream);
+  font-style: italic;
+}
+
+.team-grid {
+  padding: 0;
+}
+
+.team-card {
+  border-bottom: 1px solid var(--border);
+  padding: 20px 20px 18px;
+  background: var(--paper);
+  cursor: pointer;
+  transition: background .2s;
+  border-left: 4px solid transparent;
+}
+
+.team-card.open {
+  background: var(--cream);
+}
+
+.team-card-top {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.team-icon { font-size: 24px; flex-shrink: 0; line-height: 1.2; }
+
+.team-meta { flex: 1; }
+
+.team-priority {
+  font-family: 'DM Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 2px;
+}
+
+.team-name {
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+
+.team-en {
+  font-size: 10px;
+  color: var(--muted);
+  font-style: italic;
+}
+
+.team-chevron {
+  font-size: 12px;
+  color: var(--muted);
+  transition: transform .2s;
+  margin-top: 4px;
+}
+
+.team-card.open .team-chevron { transform: rotate(180deg); }
+
+.team-agents {
+  display: none;
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+}
+
+.team-card.open .team-agents { display: block; }
+
+.agent-row {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 10px;
+  align-items: flex-start;
+}
+
+.agent-dot {
+  width: 5px; height: 5px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  margin-top: 6px;
+}
+
+.agent-name { font-size: 12px; font-weight: 600; margin-bottom: 1px; }
+.agent-role { font-size: 11px; color: var(--muted); line-height: 1.5; }
+
+.use-case-box {
+  margin-top: 12px;
+  padding: 10px 12px;
+  background: white;
+  border-left: 2px solid;
+  font-size: 11px;
+  color: var(--muted);
+  line-height: 1.6;
+  font-style: italic;
+}
+
+.status-badge {
+  display: inline-block;
+  margin-top: 12px;
+  font-family: 'DM Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 2px;
+  padding: 3px 10px;
+  border: 1px solid;
+  text-transform: uppercase;
+}
+
+/* roadmap */
+.roadmap {
+  background: var(--ink);
+  padding: 32px 20px;
+}
+
+.roadmap-title {
+  font-family: 'DM Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 3px;
+  color: var(--gold);
+  text-transform: uppercase;
+  margin-bottom: 16px;
+  text-align: center;
+}
+
+.roadmap-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.roadmap-item {
+  border: 1px solid #2a2620;
+  padding: 14px 12px;
+}
+
+.roadmap-num {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 24px;
+  color: var(--gold);
+  font-weight: 300;
+  margin-bottom: 4px;
+}
+
+.roadmap-title2 { font-size: 11px; color: var(--paper); font-weight: 600; margin-bottom: 4px; }
+.roadmap-desc { font-size: 10px; color: var(--muted); line-height: 1.6; }
+
+/* ══════════ DB PAGE ══════════ */
+.db-header {
+  background: var(--ink);
+  padding: 28px 20px 24px;
+}
+
+.db-title {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 26px;
+  font-weight: 300;
+  color: var(--paper);
+  font-style: italic;
+  letter-spacing: 2px;
+  margin-bottom: 4px;
+}
+
+.db-sub {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  color: var(--muted);
+  letter-spacing: 2px;
+  margin-bottom: 20px;
+}
+
+.db-stats {
+  display: flex;
+  gap: 24px;
+}
+
+.stat-num {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 28px;
+  color: var(--gold-light);
+  font-weight: 300;
+  line-height: 1;
+}
+
+.stat-label {
+  font-family: 'DM Mono', monospace;
+  font-size: 9px;
+  color: var(--muted);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-top: 2px;
+}
+
+/* tag filter */
+.tag-filter {
+  padding: 12px 16px;
+  background: var(--cream);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.tag-btn {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  padding: 3px 10px;
+  border: 1px solid var(--border);
+  background: white;
+  color: var(--muted);
+  cursor: pointer;
+  letter-spacing: 1px;
+  white-space: nowrap;
+  border-radius: 0;
+  transition: all .15s;
+}
+
+.tag-btn.active {
+  border-color: var(--gold);
+  background: var(--ink);
+  color: var(--gold-light);
+}
+
+/* insight cards */
+.db-list { padding: 16px; }
+
+.insight-card {
+  border: 1px solid var(--border);
+  margin-bottom: 16px;
+  background: white;
+  overflow: hidden;
+}
+
+.insight-header {
+  background: var(--ink);
+  padding: 10px 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  cursor: pointer;
+}
+
+.insight-id {
+  font-family: 'DM Mono', monospace;
+  font-size: 9px;
+  color: var(--gold);
+  letter-spacing: 2px;
+}
+
+.insight-date {
+  font-family: 'DM Mono', monospace;
+  font-size: 9px;
+  color: var(--muted);
+}
+
+.insight-title-row {
+  padding: 14px 16px 0;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.5;
+  cursor: pointer;
+}
+
+.insight-tags {
+  padding: 10px 16px 14px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.tag-chip {
+  font-family: 'DM Mono', monospace;
+  font-size: 9px;
+  padding: 2px 8px;
+  border: 1px solid var(--gold);
+  color: var(--gold);
+  background: white;
+  cursor: pointer;
+  letter-spacing: 1px;
+}
+
+.insight-body { display: none; }
+.insight-card.open .insight-body { display: block; }
+
+.insight-section {
+  padding: 12px 16px;
+  border-top: 1px solid var(--border);
+  background: var(--paper);
+}
+
+.section-label {
+  font-family: 'DM Mono', monospace;
+  font-size: 8px;
+  letter-spacing: 2px;
+  color: var(--gold);
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+
+.section-text {
+  font-size: 11px;
+  line-height: 1.8;
+  color: var(--ink);
+  white-space: pre-line;
+}
+
+.papers-title {
+  padding: 10px 16px 6px;
+  font-family: 'DM Mono', monospace;
+  font-size: 8px;
+  color: var(--border);
+  letter-spacing: 3px;
+  text-align: center;
+  text-transform: uppercase;
+  border-top: 1px solid var(--border);
+}
+
+.paper-card {
+  margin: 0 16px 12px;
+  padding: 12px;
+  border: 1px solid var(--border);
+  background: var(--paper);
+}
+
+.paper-num {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 20px;
+  color: var(--border);
+  font-weight: 300;
+  margin-bottom: 4px;
+}
+
+.paper-source {
+  font-family: 'DM Mono', monospace;
+  font-size: 8px;
+  color: var(--muted);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin-bottom: 4px;
+}
+
+.paper-title { font-size: 11px; font-weight: 600; margin-bottom: 4px; line-height: 1.4; }
+.paper-finding { font-size: 10px; color: var(--muted); line-height: 1.7; font-style: italic; }
+
+.clinical-note {
+  margin: 0 16px 16px;
+  padding: 12px 14px;
+  background: var(--ink);
+  border-left: 3px solid var(--gold);
+}
+
+.clinical-label {
+  font-family: 'DM Mono', monospace;
+  font-size: 8px;
+  color: var(--gold);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+.clinical-text {
+  font-size: 11px;
+  color: #ccc;
+  line-height: 1.8;
+  white-space: pre-line;
+}
+
+/* ══════════ NEW INSIGHT PAGE ══════════ */
+.new-page { padding: 24px 20px; }
+
+.new-title {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 24px;
+  font-weight: 300;
+  font-style: italic;
+  letter-spacing: 2px;
+  margin-bottom: 4px;
+}
+
+.new-sub {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  color: var(--muted);
+  letter-spacing: 2px;
+  margin-bottom: 24px;
+  line-height: 1.6;
+}
+
+.input-label {
+  font-family: 'DM Mono', monospace;
+  font-size: 9px;
+  color: var(--gold);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+textarea, input[type=text] {
+  width: 100%;
+  padding: 14px;
+  background: white;
+  border: 1px solid var(--border);
+  font-family: 'Noto Serif KR', serif;
+  font-size: 13px;
+  line-height: 1.8;
+  color: var(--ink);
+  resize: none;
+  outline: none;
+  -webkit-appearance: none;
+  border-radius: 0;
+}
+
+textarea:focus, input:focus {
+  border-color: var(--gold);
+}
+
+.ai-btn {
+  width: 100%;
+  padding: 14px;
+  background: var(--ink);
+  color: var(--gold-light);
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  border: none;
+  cursor: pointer;
+  margin-top: 12px;
+  transition: opacity .2s;
+}
+
+.ai-btn:disabled { opacity: 0.5; cursor: wait; }
+
+.draft-header {
+  background: var(--ink);
+  padding: 10px 14px;
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+
+.draft-id {
+  font-family: 'DM Mono', monospace;
+  font-size: 9px;
+  color: var(--gold);
+  letter-spacing: 2px;
+}
+
+.field-group { margin-bottom: 14px; }
+
+.tags-picker {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 6px;
+}
+
+.tag-pick-btn {
+  font-family: 'DM Mono', monospace;
+  font-size: 9px;
+  padding: 3px 8px;
+  border: 1px solid var(--border);
+  background: white;
+  color: var(--muted);
+  cursor: pointer;
+  letter-spacing: 1px;
+  border-radius: 0;
+  transition: all .15s;
+}
+
+.tag-pick-btn.selected {
+  border-color: var(--gold);
+  background: var(--ink);
+  color: var(--gold-light);
+}
+
+.btn-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.btn-secondary {
+  padding: 12px;
+  background: white;
+  border: 1px solid var(--border);
+  color: var(--muted);
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 2px;
+  cursor: pointer;
+  text-transform: uppercase;
+}
+
+.btn-primary {
+  padding: 12px;
+  background: var(--ink);
+  border: none;
+  color: var(--gold-light);
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 2px;
+  cursor: pointer;
+  text-transform: uppercase;
+}
+
+/* install guide */
+.install-banner {
+  background: linear-gradient(135deg, #1e1a15, #2a2318);
+  border: 1px solid var(--gold);
+  margin: 16px;
+  padding: 16px;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.install-icon { font-size: 22px; flex-shrink: 0; }
+
+.install-title {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--gold-light);
+  margin-bottom: 4px;
+}
+
+.install-desc {
+  font-size: 11px;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.install-steps {
+  margin-top: 8px;
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  color: var(--muted);
+  line-height: 2;
+}
+
+/* animations */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.page.active { animation: fadeIn .25s ease; }
+
+.loading-dots::after {
+  content: '';
+  animation: dots 1.2s infinite;
+}
+
+@keyframes dots {
+  0% { content: ''; }
+  33% { content: '.'; }
+  66% { content: '..'; }
+  100% { content: '...'; }
+}
+</style>
+</head>
+<body>
+
+<!-- 헤더 -->
+<header class="app-header">
+  <div class="header-logo">MOOMUA</div>
+  <div class="header-sub">AI Agent Team</div>
+</header>
+
+<!-- 메인 콘텐츠 -->
+<main class="app-content" id="appContent">
+
+  <!-- ══ TEAM PAGE ══ -->
+  <div class="page active" id="page-team">
+
+    <div class="team-hero">
+      <h1>AI Agent Team</h1>
+      <p>무무아 스튜디오 · 에이전트 팀 설계도</p>
+      <div class="orc-box">
+        <p>듀듀의 지시 → 팀 분배 → 결과 통합</p>
+      </div>
+    </div>
+
+    <div class="team-grid" id="teamGrid"></div>
+
+    <div class="roadmap">
+      <div class="roadmap-title">구현 로드맵</div>
+      <div class="roadmap-grid">
+        <div class="roadmap-item">
+          <div class="roadmap-num">01</div>
+          <div class="roadmap-title2">지금 · 아이패드</div>
+          <div class="roadmap-desc">프롬프트 완성 + Claude 앱 테스트</div>
+        </div>
+        <div class="roadmap-item">
+          <div class="roadmap-num">02</div>
+          <div class="roadmap-title2">연휴 · 정리</div>
+          <div class="roadmap-desc">브랜드 문서 + 노션 정리</div>
+        </div>
+        <div class="roadmap-item">
+          <div class="roadmap-num">03</div>
+          <div class="roadmap-title2">인천 · 맥북</div>
+          <div class="roadmap-desc">Claude Code + 에이전트 구현</div>
+        </div>
+        <div class="roadmap-item">
+          <div class="roadmap-num">04</div>
+          <div class="roadmap-title2">이후 · 확장</div>
+          <div class="roadmap-desc">팀 연결 + 오케스트레이터</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ DB PAGE ══ -->
+  <div class="page" id="page-db">
+    <div class="db-header">
+      <div class="db-title">임상 지식 DB</div>
+      <div class="db-sub">Clinical Knowledge Database</div>
+      <div class="db-stats" id="dbStats"></div>
+    </div>
+    <div class="tag-filter" id="tagFilter"></div>
+    <div class="db-list" id="dbList"></div>
+  </div>
+
+  <!-- ══ NEW PAGE ══ -->
+  <div class="page" id="page-new">
+    <div class="new-page" id="newPageContent"></div>
+  </div>
+
+</main>
+
+<!-- 하단 탭바 -->
+<nav class="tab-bar">
+  <button class="tab-btn active" onclick="showTab('team',this)">
+    <div class="tab-icon">🏢</div>
+    <div class="tab-label">팀 설계</div>
+  </button>
+  <button class="tab-btn" onclick="showTab('db',this)">
+    <div class="tab-icon">🔬</div>
+    <div class="tab-label">지식 DB</div>
+  </button>
+  <button class="tab-btn" onclick="showTab('new',this)">
+    <div class="tab-icon">✦</div>
+    <div class="tab-label">새 인사이트</div>
+  </button>
+</nav>
+
+<script>
+// ─── 데이터 ───────────────────────────────────────────────
+const TEAMS = [
+  { id:"clinical", icon:"🔬", priority:"01", name:"임상 지식 팀", en:"Clinical Knowledge Team", color:"#4a6741", status:"지금 바로 가동",
+    agents:[
+      {name:"인사이트 캐처", role:"날것의 임상 관찰 → 해부학 구조화 + 가설 + 검색 키워드"},
+      {name:"논문 번역가", role:"영어 논문·학술지 → 임상 맥락으로 번역·요약"},
+      {name:"지식 큐레이터", role:"태그 분류 · DB 저장 · 인사이트 간 연결 지도"},
+      {name:"자료 제작자", role:"지식 → 회원용 자료 (간단 카드 / A4 심화)"},
+    ],
+    useCase:"\"오늘 골반저근 이완 후 방광염 재발 회원\" → 인사이트 카드 + 논문 연결 + 회원 자료" },
+  { id:"sns", icon:"🎨", priority:"02", name:"SNS 콘텐츠 팀", en:"Content Creation Team", color:"#8b4a52", status:"거의 완성",
+    agents:[
+      {name:"콘텐츠 기획자", role:"주제 → 앵글 3개 + 포맷 추천 + 4주 캘린더"},
+      {name:"카피라이터", role:"릴스 스크립트 · 카드뉴스 · 캡션 무무아 톤으로"},
+      {name:"퍼블리싱 에디터", role:"해시태그 세트 · 업로드 최적화 · 캘린더"},
+    ],
+    useCase:"\"복직근이개 릴스 만들어줘\" → 앵글 → 스크립트 → 캡션+해시태그 완성" },
+  { id:"strategy", icon:"🧠", priority:"03", name:"전략 / 기획 팀", en:"Strategy & Planning Team", color:"#2d4a6e", status:"의사결정 시 가동",
+    agents:[
+      {name:"시장 분석가", role:"웰니스 트렌드 · 경쟁 리서치 · 기회 포인트"},
+      {name:"비즈니스 설계자", role:"수익모델 · 온열팩 런칭 · 단계별 로드맵"},
+      {name:"의사결정 코치", role:"선택지 정리 · 리스크 분석 · 추천 근거"},
+    ],
+    useCase:"\"신규회원 받을까 콘텐츠 집중할까?\" → 장단점 + 리스크 + 추천 순서" },
+  { id:"product", icon:"📦", priority:"04", name:"제품 개발 팀", en:"Product Development Team", color:"#b8935a", status:"온열팩 진행 시",
+    agents:[
+      {name:"제품 기획자", role:"기능 요구사항 · 사용자 경험 · 콘셉트"},
+      {name:"디자인 문서 작성자", role:"패턴 도면 · 스펙 시트 · 제조사 문서"},
+      {name:"특허/디자인권 보조", role:"디자인 등록 차별점 · 출원 준비"},
+    ],
+    useCase:"온열팩 마그네틱 버클 + 탄성 스트랩 + 아로마 패치 디자인 등록 준비" },
+  { id:"legal", icon:"⚖️", priority:"05", name:"법무 / 행정 팀", en:"Legal & Admin Team", color:"#6b5b7b", status:"상표·계약 이슈 시",
+    agents:[
+      {name:"상표 관리사", role:"35·41·44류 출원 관리 · 거절 대응 · 진행 추적"},
+      {name:"계약 검토사", role:"제조사·제휴 계약 리스크 · 위험 조항 식별"},
+      {name:"콘텐츠 법률 보조", role:"효능 표현 리스크 · 법적 안전 문구"},
+    ],
+    useCase:"\"이 포스팅 올려도 괜찮아?\" → 법적 리스크 검토 + 수정 제안" },
+  { id:"member", icon:"👥", priority:"06", name:"회원 관리 팀", en:"Member Management Team", color:"#5a7a6a", status:"규모 커질 때",
+    agents:[
+      {name:"상담 응대 보조", role:"DM·문의 답변 초안 · 무무아 톤으로"},
+      {name:"세션 기록 관리", role:"회원별 세션 노트 · 다음 수업 준비"},
+      {name:"피드백 분석가", role:"회원 반응 패턴 · 만족도 · 이탈 감지"},
+    ],
+    useCase:"\"오늘 세션 노트 정리해줘\" → 구조화된 기록 + 다음 수업 포인트" },
+  { id:"study", icon:"📚", priority:"07", name:"자기계발 팀", en:"Self-Development Team", color:"#7a6a4a", status:"공부 루틴 잡을 때",
+    agents:[
+      {name:"스터디 플래너", role:"SNS·유튜브·책 → 학습 구조화 · 커리큘럼"},
+      {name:"개념 설명사", role:"논문·교재 → 듀듀 언어로 재설명"},
+      {name:"시험 출제자", role:"공부한 내용 → 퀴즈 · 복습 자료"},
+    ],
+    useCase:"\"자율신경계 + 운동 개념 정리해줘\" → 듀듀 맞춤 스터디 가이드" },
+];
+
+const ALL_TAGS = ["골반저근","과긴장","방광","복직근이개","임신준비","복강내압","pudendal-nerve","혈류","무증상방광염","자율신경계","호흡","횡격막","고관절","견갑하근","DFL","DFAL","체형","흉추후만","골반전방경사","산후","DNS","코어","림프","유착","보상패턴"];
+
+const DEFAULT_INSIGHTS = [{
+  id:"INS-2025-001", date:"2025.05.02",
+  title:"골반저근 과긴장 + 무증상 방광염 + 복직근이개 + 자연임신 어려움의 복합 패턴",
+  observation:"30대 중반, 결혼 2년차, 1년간 자연임신 시도. 부부 산전검사 정상. 복직근이개(체형 불균형). 무증상 방광염 2년 전부터. 골반저근 근막이완 직후 방광염 재발. 이완 시 통증 → 과긴장 상태 시사.",
+  hypothesis:"① 복직근이개 → 복강내압 분산 실패 → 골반저근 만성 과부하·과긴장\n② 골반 내 만성 염증 환경 → 자극 시 증상 발현\n③ 골반저근 과긴장 → 자궁·난소 혈류 감소 → 착상 환경 저하",
+  anatomy:"linea alba, transversus abdominis, pudendal nerve, levator ani, detrusor muscle, 복강내압(IAP), 자궁내막 혈류",
+  keywords:"pelvic floor hypertonia fertility implantation\nchronic cystitis pelvic floor tension\ndiastasis recti intra-abdominal pressure pelvic floor",
+  tags:["골반저근","과긴장","방광","복직근이개","임신준비","복강내압","pudendal-nerve","혈류","무증상방광염"],
+  nextStep:"논문 추가 검색 + 회원용 자료 제작 + SNS 콘텐츠 발전",
+  papers:[
+    {num:"01", title:"골반저근 과긴장 → 생식기관 혈류 & 임신", source:"Heart Spring / Reborn PHW / Mobile PT NJ", finding:"골반저근 과긴장 시 난소·자궁 혈류 제한. IUI 전 이완이 착상률 향상에 기여 가능."},
+    {num:"02", title:"골반저근 과긴장 → 방광 과민", source:"PubMed PMC9579878", finding:"골반저근 과긴장 → pudendal nerve 허혈 → 말초신경 과민화 → 방광 통증·빈뇨."},
+    {num:"03", title:"복직근이개 → 골반저근 과부하", source:"ScienceDirect 2018", finding:"복직근이개 → 복횡근 약화 → 복강내압 실패 → 골반저근 하방 전위. 교정 없이 이완만 하면 재발."},
+    {num:"04", title:"Pudendal Nerve 압박 → 방광염 유사 증상", source:"PMC7060083", finding:"세균 없이도 신경 압박으로 방광염 증상 가능. 세균성 + 신경 압박 동시 존재 구별 필요."},
+  ],
+  clinicalNote:"보류: 소프트볼·그린볼 직접 압박\n1순위: 횡격막 호흡 재교육 (간접 이완)\n2순위: 복직근이개 교정 → 골반저근 과부하 감소\n3순위: 골반저근 이완 단계적으로\n목표: 인공수정 전 골반 내 환경 안정화",
+}];
+
+// ─── 상태 ───────────────────────────────────────────────
+let insights = JSON.parse(localStorage.getItem('moomua_v2') || 'null') || DEFAULT_INSIGHTS;
+let activeTag = null;
+let openInsight = 'INS-2025-001';
+let openTeam = null;
+let draftMode = false;
+let draft = null;
+let rawInput = '';
+
+function saveInsights() {
+  localStorage.setItem('moomua_v2', JSON.stringify(insights));
+}
+
+// ─── 탭 전환 ───────────────────────────────────────────────
+function showTab(name, btn) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('page-' + name).classList.add('active');
+  btn.classList.add('active');
+  document.getElementById('appContent').scrollTop = 0;
+
+  if (name === 'db') renderDB();
+  if (name === 'new') renderNew();
+  if (name === 'team') renderTeam();
+}
+
+// ─── TEAM 렌더 ───────────────────────────────────────────────
+function renderTeam() {
+  const grid = document.getElementById('teamGrid');
+  grid.innerHTML = TEAMS.map(t => `
+    <div class="team-card${openTeam===t.id?' open':''}" id="tc-${t.id}" 
+         style="border-left-color:${t.color}" onclick="toggleTeam('${t.id}')">
+      <div class="team-card-top">
+        <div class="team-icon">${t.icon}</div>
+        <div class="team-meta">
+          <div class="team-priority" style="color:${t.color}">Priority ${t.priority}</div>
+          <div class="team-name">${t.name}</div>
+          <div class="team-en">${t.en}</div>
+        </div>
+        <div class="team-chevron">▼</div>
+      </div>
+      <div class="team-agents">
+        ${t.agents.map(a=>`
+          <div class="agent-row">
+            <div class="agent-dot" style="background:${t.color}"></div>
+            <div>
+              <div class="agent-name">${a.name}</div>
+              <div class="agent-role">${a.role}</div>
+            </div>
+          </div>
+        `).join('')}
+        <div class="use-case-box" style="border-left-color:${t.color}">${t.useCase}</div>
+        <div class="status-badge" style="border-color:${t.color};color:${t.color}">${t.status}</div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function toggleTeam(id) {
+  openTeam = openTeam === id ? null : id;
+  renderTeam();
+}
+
+// ─── DB 렌더 ───────────────────────────────────────────────
+function renderDB() {
+  // stats
+  const allTags = new Set(insights.flatMap(i=>i.tags));
+  const totalPapers = insights.reduce((a,i)=>a+(i.papers||[]).length,0);
+  document.getElementById('dbStats').innerHTML = `
+    <div><div class="stat-num">${insights.length}</div><div class="stat-label">인사이트</div></div>
+    <div><div class="stat-num">${totalPapers}</div><div class="stat-label">논문 카드</div></div>
+    <div><div class="stat-num">${allTags.size}</div><div class="stat-label">태그</div></div>
+  `;
+
+  // tag filter
+  const usedTags = ALL_TAGS.filter(t => insights.some(i=>i.tags.includes(t)));
+  document.getElementById('tagFilter').innerHTML =
+    `<button class="tag-btn${!activeTag?' active':''}" onclick="filterTag(null)">전체</button>` +
+    usedTags.map(t=>`<button class="tag-btn${activeTag===t?' active':''}" onclick="filterTag('${t}')">#${t}</button>`).join('');
+
+  // list
+  const filtered = activeTag ? insights.filter(i=>i.tags.includes(activeTag)) : insights;
+  document.getElementById('dbList').innerHTML = filtered.length === 0
+    ? `<div style="text-align:center;padding:40px;color:var(--muted);font-style:italic">해당 태그의 인사이트가 없어요</div>`
+    : filtered.map(ins => `
+      <div class="insight-card${openInsight===ins.id?' open':''}" id="ic-${ins.id}">
+        <div class="insight-header" onclick="toggleInsight('${ins.id}')">
+          <span class="insight-id"># ${ins.id}</span>
+          <span class="insight-date">${ins.date}</span>
+        </div>
+        <div class="insight-title-row" onclick="toggleInsight('${ins.id}')">${ins.title}</div>
+        <div class="insight-tags">
+          ${ins.tags.map(t=>`<span class="tag-chip" onclick="filterTag('${t}');event.stopPropagation()">#${t}</span>`).join('')}
+        </div>
+        <div class="insight-body">
+          ${[['임상 관찰',ins.observation],['핵심 가설',ins.hypothesis],['연결 해부학',ins.anatomy],['논문 검색 키워드',ins.keywords]].map(([l,c])=>c?`
+            <div class="insight-section">
+              <div class="section-label">${l}</div>
+              <div class="section-text">${c}</div>
+            </div>
+          `:'').join('')}
+          ${(ins.papers||[]).length>0?`
+            <div class="papers-title">관련 논문 카드 · ${ins.papers.length}건</div>
+            ${ins.papers.map(p=>`
+              <div class="paper-card">
+                <div class="paper-num">${p.num}</div>
+                <div class="paper-source">${p.source}</div>
+                <div class="paper-title">${p.title}</div>
+                <div class="paper-finding">${p.finding}</div>
+              </div>
+            `).join('')}
+          `:''}
+          ${ins.clinicalNote?`
+            <div class="clinical-note">
+              <div class="clinical-label">⚠️ 수업 재설계 노트</div>
+              <div class="clinical-text">${ins.clinicalNote}</div>
+            </div>
+          `:''}
+          ${ins.nextStep?`
+            <div style="margin:0 16px 16px;padding:10px 14px;background:var(--cream);border:1px solid var(--border);font-size:11px;color:var(--muted);font-style:italic">
+              <span style="font-family:'DM Mono',monospace;font-size:8px;color:var(--gold);letter-spacing:2px;text-transform:uppercase;margin-right:8px">다음 단계</span>${ins.nextStep}
+            </div>
+          `:''}
+        </div>
+      </div>
+    `).join('');
+}
+
+function filterTag(tag) {
+  activeTag = tag;
+  renderDB();
+}
+
+function toggleInsight(id) {
+  openInsight = openInsight === id ? null : id;
+  renderDB();
+}
+
+// ─── NEW 렌더 ───────────────────────────────────────────────
+function renderNew() {
+  const el = document.getElementById('newPageContent');
+  if (!draftMode) {
+    el.innerHTML = `
+      <div class="new-title">새 인사이트</div>
+      <div class="new-sub">수업 중 발견한 것을<br>그대로 던져주세요 — AI가 구조화합니다</div>
+      <div class="field-group">
+        <div class="input-label">날것의 메모</div>
+        <textarea id="rawInput" rows="8" placeholder="예시&#10;&#10;오늘 50대 남성 회원 수업에서 좌측 고관절 굴곡 제한이 심했는데, 동측 견갑골 전인이 심하게 나타났어. 흥미롭게도 반대측은 정상이었고...">${rawInput}</textarea>
+      </div>
+      <button class="ai-btn" id="aiBtn" onclick="handleAI()">🔬 AI로 구조화하기</button>
+    `;
+  } else {
+    el.innerHTML = `
+      <div class="draft-header">
+        <span class="draft-id">AI 구조화 완료 · ${draft.id}</span>
+        <span style="font-family:'DM Mono',monospace;font-size:9px;color:var(--muted)">${draft.date}</span>
+      </div>
+      ${[['주제','title'],['임상 관찰','observation'],['핵심 가설','hypothesis'],['연결 해부학','anatomy'],['다음 단계','nextStep']].map(([l,k])=>`
+        <div class="field-group">
+          <div class="input-label">${l}</div>
+          <textarea rows="${k==='observation'||k==='hypothesis'?4:2}" oninput="draft['${k}']=this.value">${draft[k]||''}</textarea>
+        </div>
+      `).join('')}
+      <div class="field-group">
+        <div class="input-label">태그 선택</div>
+        <div class="tags-picker">
+          ${ALL_TAGS.map(t=>`
+            <button class="tag-pick-btn${(draft.tags||[]).includes(t)?' selected':''}" onclick="toggleDraftTag('${t}')">#${t}</button>
+          `).join('')}
+        </div>
+      </div>
+      <div class="btn-row">
+        <button class="btn-secondary" onclick="resetNew()">다시 작성</button>
+        <button class="btn-primary" onclick="saveInsight()">저장하기</button>
+      </div>
+    `;
+  }
+}
+
+function toggleDraftTag(t) {
+  if (!draft.tags) draft.tags = [];
+  draft.tags = draft.tags.includes(t) ? draft.tags.filter(x=>x!==t) : [...draft.tags, t];
+  renderNew();
+}
+
+function resetNew() {
+  draftMode = false; draft = null;
+  renderNew();
+}
+
+async function handleAI() {
+  const input = document.getElementById('rawInput').value.trim();
+  if (!input) return;
+  rawInput = input;
+  const btn = document.getElementById('aiBtn');
+  btn.disabled = true;
+  btn.innerHTML = '🔬 AI 구조화 중<span class="loading-dots"></span>';
+
+  try {
+    const res = await fetch("https://api.anthropic.com/v1/messages", {
+      method:"POST",
+      headers:{"Content-Type":"application/json"},
+      body: JSON.stringify({
+        model:"claude-sonnet-4-20250514",
+        max_tokens:1000,
+        system:`당신은 MOOMUA 스튜디오의 임상 지식 팀 인사이트 캐처입니다.
+필라테스 강사 듀듀가 수업 중 발견한 임상 관찰을 구조화합니다.
+반드시 JSON만 응답하세요. 다른 텍스트 없이.
+{
+  "title": "핵심 주제 한 문장",
+  "observation": "관찰 내용 요약",
+  "hypothesis": "해부학적 가설 (번호 매겨서)",
+  "anatomy": "관련 해부학 구조 (쉼표 구분)",
+  "keywords": "영어 검색 키워드 3개 (줄바꿈 구분)",
+  "tags": ["태그1","태그2"],
+  "nextStep": "다음 단계 제안"
+}
+tags는 다음 중에서만 선택: 골반저근,과긴장,방광,복직근이개,임신준비,복강내압,pudendal-nerve,혈류,무증상방광염,자율신경계,호흡,횡격막,고관절,견갑하근,DFL,DFAL,체형,흉추후만,골반전방경사,산후,DNS,코어,림프,유착,보상패턴`,
+        messages:[{role:"user", content:input}]
+      })
+    });
+    const data = await res.json();
+    const text = data.content?.[0]?.text || '{}';
+    const structured = JSON.parse(text.replace(/```json|```/g,'').trim());
+    const now = new Date();
+    const dateStr = `${now.getFullYear()}.${String(now.getMonth()+1).padStart(2,'0')}.${String(now.getDate()).padStart(2,'0')}`;
+    draft = { id:`INS-${now.getFullYear()}-${String(insights.length+1).padStart(3,'0')}`, date:dateStr, papers:[], clinicalNote:'', ...structured };
+    draftMode = true;
+    renderNew();
+  } catch(e) {
+    btn.disabled = false;
+    btn.innerHTML = '🔬 AI로 구조화하기';
+    alert('오류가 발생했어요. 다시 시도해주세요.');
+  }
+}
+
+function saveInsight() {
+  if (!draft) return;
+  insights.unshift(draft);
+  saveInsights();
+  openInsight = draft.id;
+  draftMode = false; draft = null; rawInput = '';
+  document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+  document.querySelectorAll('.tab-btn')[1].classList.add('active');
+  showTab('db', document.querySelectorAll('.tab-btn')[1]);
+}
+
+// ─── 초기 렌더 ───────────────────────────────────────────────
+renderTeam();
+</script>
+</body>
+</html>
